@@ -1,0 +1,158 @@
+@font-face{font-family:Jura;font-weight:500;font-display:swap;src:url(fonts/jura-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Jura;font-weight:700;font-display:swap;src:url(fonts/jura-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Cormorant;font-weight:700;font-display:swap;src:url(fonts/cormorant-garamond-latin-700-normal.woff2) format('woff2')}
+:root{
+  --violet:#b7a3f0; /* The theme colour. Every shade below follows from it. */
+  --bg:color-mix(in srgb,var(--violet) 16%,#141020);--bg2:color-mix(in srgb,var(--violet) 5%,#09070f);
+  --card:color-mix(in srgb,var(--violet) 17%,#1a1528);--card2:color-mix(in srgb,var(--violet) 10%,#15111f);
+  --paper:color-mix(in srgb,var(--violet) 8%,#1c1829);
+  --ink:#f3efff;--dim:color-mix(in srgb,var(--violet) 55%,#e6e0f5);--accent:var(--violet);
+  --on:#1b1430;--line:color-mix(in srgb,var(--violet) 55%,#2a2142);--good:#8fe0a4;--bad:#ff9aa4;--gold:#e0c273;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg2)}
+body{margin:0;min-height:100vh;color:var(--ink);font:500 17px/1.4 Jura,-apple-system,system-ui,sans-serif;touch-action:manipulation;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.13'/%3E%3C/svg%3E"),radial-gradient(ellipse at top,var(--bg),var(--bg2));background-attachment:scroll}
+main{max-width:640px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 12px) calc(env(safe-area-inset-right) + 14px) calc(env(safe-area-inset-bottom) + 24px) calc(env(safe-area-inset-left) + 14px)}
+button,textarea,summary{font:inherit;color:inherit}
+button{background:linear-gradient(var(--card),var(--card2));border:1px solid var(--line);border-radius:6px;box-shadow:0 2px 0 var(--line),0 3px 8px #2b10401f,inset 0 0 0 3px var(--card),inset 0 0 0 4px #b7a3f066;padding:10px 14px;min-height:46px;cursor:pointer;user-select:none;-webkit-user-select:none}
+button:active{transform:translateY(2px);box-shadow:inset 0 2px 6px #2b104033}
+button.primary{background:var(--violet);color:var(--on);border-color:var(--line);box-shadow:0 2px 0 var(--line),inset 0 0 0 3px var(--violet),inset 0 0 0 4px #1b143055;font-weight:700}
+header{display:flex;align-items:center;gap:12px;margin-bottom:10px;border-bottom:3px double var(--line);padding-bottom:8px}
+header h1{font-size:1.7rem;margin:0;flex:1;font-weight:700;letter-spacing:.03em;line-height:1.1}
+.back{font-size:1.6rem;line-height:1;min-width:46px}
+h2{font-size:1rem;font-variant:small-caps;letter-spacing:.1em;color:var(--dim);margin:16px 0 8px;font-weight:700}
+p{margin:8px 0}.dim{color:var(--dim)}.center{text-align:center}
+.motto{text-align:center;font-style:italic;color:var(--dim)}
+.ornament{text-align:center;color:var(--gold);font-size:1.3rem}
+.list{display:flex;flex-direction:column;gap:9px}
+.row{display:flex;align-items:center;gap:12px;text-align:left;width:100%;padding:10px 16px}
+.grow{flex:1}.row small{display:block;color:var(--dim);font-size:.9rem}
+.num{color:var(--gold);min-width:1.3em;font-weight:700}
+.badges{color:var(--gold);white-space:nowrap}
+.lesson{background:var(--card);border:1px solid var(--line);outline:1px solid var(--line);outline-offset:3px;padding:4px 16px 14px;margin:6px 3px 18px}
+.hud{display:flex;justify-content:space-between;color:var(--dim);font-variant-numeric:lining-nums tabular-nums;min-height:1.4em}
+.staff{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.1'/%3E%3C/svg%3E"),var(--paper);color:var(--ink);border-radius:3px;box-shadow:0 1px 2px #2b104040,0 8px 20px #2b104026,inset 0 0 40px #8a6a3a1f;margin:6px 0 10px}
+.staff.sticky{position:sticky;top:env(safe-area-inset-top);z-index:2}
+.staff svg{display:block;width:100%;height:auto;max-height:30vh;color:var(--ink)}
+.listen{padding:14px}.listen svg{height:110px!important;color:color-mix(in srgb,var(--violet) 70%,transparent)!important}
+.feedback{min-height:1.6em;text-align:center;font-weight:700;margin:4px 0}
+.good{color:var(--good)}.bad{color:var(--bad)}
+.names{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:6px}
+.names button{padding:4px 0;min-height:44px;font-size:1.3rem;font-weight:700;min-width:0}
+.choices{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:8px}
+.choices button{font-weight:700;padding:8px 4px;line-height:1.15}
+.choices button{min-width:0;overflow-wrap:anywhere}
+.choices small{display:block;font-weight:500;font-size:.75rem;color:var(--dim);overflow-wrap:anywhere}
+button.picked{background:var(--accent);color:var(--on)}
+button.hint{outline:3px solid var(--good);outline-offset:1px}
+button.wrong{outline:3px solid var(--bad)}
+.slots{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:8px}
+.slots span{min-width:2.2em;text-align:center;border-bottom:2px solid var(--line);font-weight:700}
+.stack{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}.seg.center{justify-content:center}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--on)}
+.pad{display:block;width:100%;height:180px;font-size:2rem;touch-action:none}
+.pad.live{background:radial-gradient(#e4dbff,var(--violet));color:var(--on)}
+/* The piano: lacquered case, felt strip, ivory and ebony keys. */
+.instrument{margin:0 -14px;padding:10px 0 14px;background:linear-gradient(#3a2416,#1c100a 40%,#2c1a10)}
+.felt{height:7px;background:linear-gradient(var(--violet),color-mix(in srgb,var(--violet) 70%,#3b2a78));box-shadow:0 2px 4px #0008}
+.pianowrap{overflow-x:auto;padding:0 14px 4px;-webkit-overflow-scrolling:touch}
+.piano{position:relative;height:172px;width:max-content;display:flex}
+.piano button{min-height:0;padding:0;border:0;border-radius:0 0 5px 5px}
+.piano button:active{transform:none}
+.piano .white{width:44px;height:170px;flex:none;border-left:1px solid #8d8272;color:#6b5b7d;display:flex;align-items:flex-end;justify-content:center;font-size:.85rem;padding-bottom:8px;background:linear-gradient(#d9d0bc,#fbf7ea 14%,#fffdf4 92%,#e2d9c4);box-shadow:inset 0 -5px 0 #cfc4ac,0 3px 3px #0007}
+.piano .black{position:absolute;top:0;width:28px;height:106px;z-index:1;border-radius:0 0 4px 4px;background:linear-gradient(90deg,#000,#3b3540 30%,#1b181f 70%,#000);box-shadow:inset 0 -9px 2px #5a5262,inset 0 -11px 0 #0b0a0d,2px 4px 5px #0009}
+.piano .white.picked{background:var(--violet)}.piano .black.picked{background:var(--accent)}
+.piano .white.hint{background:#a9d9b2}.piano .black.hint{background:#2c8a4a}
+.piano .white.wrong{background:#eeb0b3}.piano .black.wrong{background:#a3262f}
+.piano button.hint,.piano button.wrong{outline:0}
+textarea{width:100%;height:90px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:8px;font:16px/1.3 ui-monospace,monospace}
+input[type=file]{max-width:100%;font:inherit}
+/* Futuristic layer over the classical room: light grid, glass, glowing edges. */
+:root{--glow:color-mix(in srgb,var(--violet) 70%,transparent)}
+body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(var(--violet) 1px,transparent 1px) 0 0/100% 44px,linear-gradient(90deg,var(--violet) 1px,transparent 1px) 0 0/44px 100%;
+  opacity:.07;-webkit-mask-image:linear-gradient(transparent,#000 70%);mask-image:linear-gradient(transparent,#000 70%)}
+body{position:relative;z-index:0}
+header{border-bottom:0;position:relative}
+header::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,var(--violet) 20% 80%,transparent);box-shadow:0 0 12px 1px var(--violet)}
+header h1{text-shadow:0 0 18px var(--glow)}
+.staff{border:1px solid var(--glow);box-shadow:0 0 22px color-mix(in srgb,var(--violet) 22%,transparent),inset 0 0 30px color-mix(in srgb,var(--violet) 9%,transparent)}
+.staff svg{filter:drop-shadow(0 0 2px var(--glow))}
+.felt{box-shadow:0 0 14px 2px var(--violet)}
+.mapbutton{display:block;width:100%;margin:0 0 20px;letter-spacing:.08em;font-variant:small-caps;font-weight:700;border-color:var(--violet);box-shadow:0 0 16px color-mix(in srgb,var(--violet) 45%,transparent)}
+.flow{position:relative;margin:14px 0}
+.flow svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.flow path{fill:none;stroke:var(--line);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.flow path.done{stroke:var(--gold);stroke-width:2}
+.flow path.live{stroke:var(--violet);stroke-width:2.5;stroke-dasharray:6 5;filter:drop-shadow(0 0 4px var(--violet));animation:run 1.1s linear infinite}
+@keyframes run{to{stroke-dashoffset:-11}}
+@media (prefers-reduced-motion:reduce){.flow path.live{animation:none}}
+.node{position:absolute;transform:translateX(-50%);height:90px;max-width:260px;padding:6px 6px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;text-align:center;line-height:1.1;border-radius:14px 3px;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--violet) 26%,#1b1530),#161121);box-shadow:none}
+.node:active{transform:translateX(-50%) scale(.97)}
+.nodetitle{font-weight:700;font-size:1rem;overflow-wrap:anywhere}
+.cols3 .nodetitle{font-size:.9rem}
+.node small{color:var(--gold);font-size:.85rem}
+.node.done{border:2px solid var(--gold);box-shadow:0 0 12px color-mix(in srgb,var(--gold) 40%,transparent)}
+.node.next{border:2px solid var(--violet);box-shadow:0 0 18px var(--violet),inset 0 0 14px color-mix(in srgb,var(--violet) 40%,transparent)}
+.node.ahead{border:1px dashed var(--line);color:var(--dim)}
+.legend{display:flex;gap:6px;justify-content:center;align-items:center;font-size:.9rem;color:var(--dim)}
+.key{width:16px;height:12px;border-radius:5px 1px;margin-left:10px}
+.key.done{border:2px solid var(--gold)}.key.next{border:2px solid var(--violet);box-shadow:0 0 8px var(--violet)}.key.ahead{border:1px dashed var(--line)}
+.credit{text-align:center;font-size:.8rem;color:var(--dim);margin-top:22px}
+
+/* ---------- A stage of the future. Classical instrument, futuristic materials. ---------- */
+body{background:radial-gradient(120% 55% at 50% 0,color-mix(in srgb,var(--violet) 24%,#07050f),transparent 70%),#06040d}
+header h1{font-family:Cormorant,serif;letter-spacing:.06em}
+/* Glass controls with a lit lower edge. */
+button{background:linear-gradient(165deg,#ffffff17,#ffffff05 45%,#b7a3f014);border:1px solid color-mix(in srgb,var(--violet) 45%,transparent);border-radius:16px;box-shadow:inset 0 1px 0 #ffffff30,inset 0 -2px 0 var(--violet),0 6px 16px #0008}
+button:active{transform:translateY(1px);box-shadow:inset 0 0 18px var(--violet)}
+button.primary{background:linear-gradient(#d6c9ff,var(--violet));color:var(--on);border-color:#e7dfff;box-shadow:0 0 20px var(--glow)}
+.lesson{border-radius:20px;outline:0;background:linear-gradient(165deg,#ffffff12,#ffffff04);border-color:var(--glow);box-shadow:inset 0 1px 0 #ffffff28,0 0 26px #b7a3f024}
+.staff{border-radius:20px;background:linear-gradient(#b7a3f01f,#b7a3f008),repeating-linear-gradient(0deg,#ffffff08 0 1px,transparent 1px 4px),#100c1f}
+.node{border-radius:18px}
+.dial{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;box-shadow:none;padding:0 2px;font-size:.75rem;letter-spacing:.08em}
+.knob{width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#4a4166,#15101f 70%);border:2px solid #0b0814;box-shadow:0 0 0 2px var(--violet),0 0 16px var(--violet),inset 0 2px 2px #ffffff55;position:relative}
+.knob::after{content:'';position:absolute;left:50%;top:6px;width:3px;height:12px;margin-left:-1.5px;border-radius:2px;background:#fff;box-shadow:0 0 6px #fff}
+/* Hologram score, projected from the piano. */
+.stage{position:relative;margin:6px -14px 20px;padding:4px 14px 0}
+.holo{display:block;position:relative;z-index:2;width:94%;margin:0 auto;padding:12px 12px 10px;text-align:center;border-radius:22px;border:1px solid #d9ceff99;
+  background:repeating-linear-gradient(0deg,#d9ceff12 0 1px,transparent 1px 4px),linear-gradient(#b7a3f033,#b7a3f00d);box-shadow:0 0 34px #b7a3f066,inset 0 0 28px #b7a3f040}
+.holo::before,.holo::after{content:'';position:absolute;width:22px;height:22px;border:2px solid #fff;pointer-events:none}
+.holo::before{left:-5px;top:-5px;border-width:2px 0 0 2px;border-radius:12px 0 0}
+.holo::after{right:-5px;bottom:-5px;border-width:0 2px 2px 0;border-radius:0 0 12px}
+.holo span{display:block}.holo .label{font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--dim)}
+.holo .piece{font-size:1.35rem;font-weight:700;line-height:1.2;margin-top:4px;text-shadow:0 0 14px var(--violet)}
+.holo .opus{font-size:.85rem;color:var(--dim)}
+.holo svg{display:block;width:100%;max-height:112px;color:#fff;filter:drop-shadow(0 0 4px var(--violet))}
+.holo .go{display:inline-block;background:var(--violet);color:var(--on);font-weight:700;letter-spacing:.1em;border-radius:30px;padding:6px 26px;box-shadow:0 0 18px var(--violet)}
+.beam{height:44px;margin:-4px 0 -30px;background:linear-gradient(transparent,#b7a3f066);clip-path:polygon(3% 0,97% 0,60% 100%,40% 100%)}
+.grand{display:block;width:100%;height:auto;position:relative;z-index:1;margin-bottom:-2px;overflow:visible}
+.grand .body{fill:#0d0a18;stroke:#d9ceff;stroke-width:1.5;filter:drop-shadow(0 0 8px var(--violet))}
+.grand .strings{stroke:var(--violet);stroke-width:.8;opacity:.6}
+.grand .lens{fill:#e9e2ff;filter:drop-shadow(0 0 12px var(--violet))}
+.deck{position:relative;z-index:2;padding:6px 8px 14px;border-radius:8px 8px 22px 22px;background:linear-gradient(#2a2440,#07050d 30%,#1a1530);border:1px solid #d9ceff66;box-shadow:0 0 0 1px #000,0 14px 30px #b7a3f055,inset 0 -3px 0 var(--violet)}
+.keys{position:relative;display:flex;height:88px;border-top:2px solid var(--violet);box-shadow:0 -3px 14px var(--violet)}
+.keys button{min-height:0;padding:0;border:0;border-radius:0 0 6px 6px;transform:none}
+.keys .white{flex:1;margin:0 .5px;background:linear-gradient(#a99bd6,#efeaff 30%,#fff 80%,#c9b9ff);box-shadow:inset 0 -4px 0 var(--violet)}
+.keys .black{position:absolute;top:0;width:6%;height:54px;z-index:1;background:linear-gradient(#000,#1d1833);box-shadow:inset 0 0 0 1px #b7a3f088,inset 0 -5px 6px var(--violet),0 4px 6px #000a}
+.keys .white:active{background:var(--violet);box-shadow:0 0 18px #fff}
+.keys .black:active{background:var(--violet)}
+.floor{position:absolute;left:0;right:0;bottom:-60px;height:110px;z-index:0;pointer-events:none;
+  background:repeating-linear-gradient(90deg,var(--violet) 0 1px,transparent 1px 36px),repeating-linear-gradient(0deg,var(--violet) 0 1px,transparent 1px 18px);
+  transform:perspective(160px) rotateX(48deg);transform-origin:top;opacity:.22;-webkit-mask-image:linear-gradient(#000,transparent);mask-image:linear-gradient(#000,transparent)}
+/* The areas: lit crystals on plinths, with a ring showing progress. */
+.pods{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px}
+.pod{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px 10px;min-width:0;text-align:center;line-height:1.15}
+.orb{width:66px;height:66px;border-radius:50%;padding:3px;background:conic-gradient(#f3d98c calc(var(--p)*360deg),#b7a3f04d 0);box-shadow:0 0 18px #b7a3f080;flex:none}
+.orb svg{display:block;width:100%;height:100%;padding:9px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#fff9 0 4%,#7d68c4 22%,#231b42 62%,#0d0a18);fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.podtitle{font-size:.82rem;font-weight:700;overflow-wrap:break-word;hyphens:auto;flex:1;display:flex;align-items:center}
+.pod small{font-size:.75rem;color:var(--dim)}
+.mapbutton{margin:18px 0 0}
+.emblem{display:flex;justify-content:center}.emblem svg{width:62px;height:62px;padding:10px;border-radius:50%;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;background:radial-gradient(circle at 35% 25%,#7d68c4,#161029 70%);box-shadow:0 0 20px var(--violet)}
+/* The playing keyboard: black glass case, lit strip. */
+.instrument{background:linear-gradient(#2a2440,#07050d 40%,#1a1530);box-shadow:inset 0 -3px 0 var(--violet)}
+.felt{height:3px;background:var(--violet)}
+
+.stage{overflow-x:clip}
