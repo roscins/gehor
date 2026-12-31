@@ -1,4 +1,4 @@
-<p align="center"><img src="icons/logo.svg" width="160" alt="Gehör logo: a treble clef in a glowing violet glass orb above a small keyboard"></p>
+<p align="center"><img src="icons/logo.svg" width="160" alt="Gehör logo: a treble clef on a faceted violet crystal with gold technical line work, above a small keyboard"></p>
 
 <h1 align="center">Gehör</h1>
 
