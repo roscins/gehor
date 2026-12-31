@@ -83,7 +83,7 @@ function home() {
     return `<path d="M${x} 118L${x + 6} ${22 + 74 * (i / 33) ** 1.6}"/>`;
   }).join('');
   $app.innerHTML = '';
-  screen('Gehör', `<section class="stage">
+  screen('<img class="logo" src="icons/logo.svg" alt="">Gehör', `<section class="stage">
       <button class="holo" data-level="${next.id}"><span class="label">${T('next')}</span>
         <span class="piece">${title(next)}</span><span class="opus">${L(...TRACKS[trackOf(next)].title)}</span>
         ${staffSVG([[{step:28, acc:0, clef:'t'}], [{step:30, acc:0, clef:'t'}], [{step:32, acc:0, clef:'t'}]])}

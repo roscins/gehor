@@ -1,4 +1,6 @@
-# Gehör
+<p align="center"><img src="icons/logo.svg" width="160" alt="Gehör logo: a treble clef in a glowing violet glass orb above a small keyboard"></p>
+
+<h1 align="center">Gehör</h1>
 
 A graded music-training web app for reading and hearing music. 70 levels in 12 areas, from the first notes around middle C to inversions, progressions and perfect pitch. In English and Norwegian, with C–B or C–H note names.
 
